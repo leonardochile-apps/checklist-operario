@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist del operario</title>
+<meta name="claude:search" content="Checklist para el celular del operario de Ropería. Se marcan, punto a punto y por momento del turno, las tareas y controles de seguridad: recepción de ropa, carga y descarga del furgón, casilleros y entrega, y se pueden agregar tareas propias. Cada punto indica su sección del procedimiento, con barra de avance, tabla de EPP y puntos por confirmar. Parecido a una lista de verificación o app de rondas de turno.">
+<meta name="theme-color" content="#14325E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--navy:#14325E;--sky:#3A83CB;--bg:light-dark(#F3F6FA,#0B1626);--card:light-dark(#FFFFFF,#12233B);--ink:light-dark(#14325E,#E6EEF8);--soft:light-dark(#4B5B70,#A9BBD1);--line:light-dark(#D6DFEA,#24395A);--ok:light-dark(#1E7B34,#5BD27A);--okbg:light-dark(#E3F4E7,#123622);--warnbg:light-dark(#FFF4C7,#3A3110);--warn:light-dark(#7A5D00,#FFD84D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header.app{background:var(--navy);color:#fff;padding:16px 16px 14px}
+.top{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
+.top img{width:48px;height:48px;border-radius:10px;background:#fff;padding:4px;object-fit:contain}
+h1{font-size:22px;line-height:1.1;margin:0}
+.sub{font-size:14px;opacity:.85;margin-top:2px}
+.prog{max-width:720px;margin:12px auto 0}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#7FD1FF;transition:width .3s}
+.prog p{margin:6px 0 0;font-size:14px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;max-width:720px;margin:0 auto}
+nav button{flex:1;min-height:48px;border:0;background:none;color:var(--soft);font:600 15px system-ui,sans-serif;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--sky)}
+main{max-width:720px;margin:0 auto;padding:12px 12px 40px}
+.hint{font-size:14px;color:var(--soft);margin:6px 4px 12px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.sec>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;min-height:56px}
+details.sec>summary::-webkit-details-marker{display:none}
+summary .tt{flex:1}
+summary .tt b{display:block;font-size:16px}
+summary .tt span{display:block;font-size:13px;color:var(--soft)}
+summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);margin:0 4px 4px 0;flex:none}
+details[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+.count{font-size:13px;color:var(--soft);background:var(--bg);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.count.full{color:var(--ok);background:var(--okbg)}
+.count.na{color:var(--soft);font-style:italic}
+.item{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--line);align-items:flex-start}
+.item.flag{background:var(--warnbg)}
+.item input{width:26px;height:26px;margin:1px 0 0;flex:none;accent-color:var(--ok);cursor:pointer}
+.item label{flex:1;cursor:pointer}
+.item b{display:block;font-weight:500}
+.item small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.item.done b{text-decoration:line-through;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-left:6px}
+.na-row{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);cursor:pointer}
+.na-row input{width:22px;height:22px;accent-color:var(--sky)}
+details.sec.off .item{opacity:.45}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.btn.main{background:var(--navy);border-color:var(--navy);color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+h2{font-size:17px;margin:18px 4px 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;border-top:0;font-size:14px}
+td.r{color:var(--soft);font-size:13px;white-space:nowrap}
+.pend li{margin:8px 0}
+.pend{margin:0;padding:12px 16px 12px 34px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+.dlg[hidden]{display:none}
+.dlg>div{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;max-width:360px;width:100%}
+.dlg p{margin:0 0 14px}
+.dlg .foot{display:flex;gap:8px;justify-content:flex-end}
+.add{width:100%;min-height:48px;margin:4px 0 12px;border:2px dashed var(--sky);background:none;color:var(--ink);border-radius:14px;font:600 16px system-ui,sans-serif;cursor:pointer}
+.own{font-size:12px;font-weight:600;color:var(--sky);margin-left:6px}
+.del{flex:none;min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:8px;font:500 13px system-ui,sans-serif;padding:0 10px;cursor:pointer}
+.fld{display:block;margin:0 0 12px}
+.fld span{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.fld input[type=text],.fld select{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--sky)}
+.err{color:light-dark(#B3261E,#FF8A80);font-size:14px;margin:-6px 0 10px}
+.done-msg{text-align:center;color:var(--ok);font-weight:600;padding:8px}
+.note{font-size:13px;color:var(--soft);margin:10px 4px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="top">
+    <img src="icons/logo.png" alt="Le Grand Chic">
+    <div><h1>Checklist del operario</h1><div class="sub" id="fecha">Ropería Pampa Lina · PR-OP-30 v12</div></div>
+  </div>
+  <div class="prog"><div class="bar"><i id="barra"></i></div><p id="avance">Cargando…</p></div>
+</header>
+<nav><div role="tablist">
+  <button role="tab" id="t-chk" aria-selected="true">Checklist</button>
+  <button role="tab" id="t-epp" aria-selected="false">EPP</button>
+  <button role="tab" id="t-pen" aria-selected="false">Por confirmar</button>
+</div></nav>
+<main>
+  <section id="v-chk">
+    <p class="hint">Marca cada punto al cumplirlo. Si hoy no hiciste una sección, márcala como "No la hice hoy" y no cuenta en el avance. Si no puedes cumplir un punto de seguridad, detén la tarea y avisa al supervisor.</p>
+    <button class="add" id="add">+ Agregar tarea</button>
+    <div id="lista"></div>
+    <div id="fin" class="done-msg" hidden>Checklist completo. Buen turno.</div>
+    <div class="actions"><button class="btn" id="abrir">Abrir todas</button><button class="btn" id="cerrar">Cerrar todas</button><button class="btn" id="reset">Empezar de nuevo</button></div>
+    <p class="note">Las marcas se guardan solo en este teléfono y se borran solas al día siguiente. Las tareas que agregues también quedan solo en este teléfono, hasta que las quites.</p>
+  </section>
+  <section id="v-epp" hidden>
+    <h2>EPP por tarea</h2>
+    <div class="card"><table><thead><tr><th>Tarea</th><th>EPP</th><th>PR-OP-30</th></tr></thead><tbody id="epp"></tbody></table></div>
+    <p class="note">El lúdico del proceso (paso 2) agrega zapatos de seguridad y lentes de sol para la apertura de puertas.</p>
+    <h2>Peso máximo de carga manual</h2>
+    <div class="card"><table><tbody><tr><td>Hombres</td><td><b>25 kg</b></td><td class="r">6.3</td></tr><tr><td>Mujeres</td><td><b>20 kg</b></td><td class="r">6.3</td></tr></tbody></table></div>
+  </section>
+  <section id="v-pen" hidden>
+    <h2>Puntos por confirmar</h2>
+    <p class="hint">Estos puntos tienen una contradicción o un vacío en el PR-OP-30 v12. En el checklist van en amarillo.</p>
+    <div class="card"><ol class="pend" id="pend"></ol></div>
+  </section>
+</main>
+<div class="dlg" id="dlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="dq"><p id="dq">¿Borrar todas las marcas de hoy y empezar de nuevo?</p><div class="foot"><button class="btn" id="no">Cancelar</button><button class="btn main" id="si">Borrar</button></div></div></div>
+<div class="dlg" id="dadd" hidden><div role="dialog" aria-modal="true" aria-labelledby="dat"><p id="dat"><b>Agregar tarea</b></p>
+<form id="fadd"><label class="fld"><span>Tarea</span><input type="text" id="ntxt" maxlength="200" autocomplete="off" placeholder="Ej.: Revisar stock de bolsas"></label>
+<label class="fld"><span>Sección</span><select id="nsec"></select></label>
+<label class="chk"><input type="checkbox" id="nhoy"> Solo para hoy</label>
+<p class="err" id="nerr" hidden>Escribe la tarea.</p>
+<div class="foot"><button type="button" class="btn" id="ncan">Cancelar</button><button type="submit" class="btn main">Agregar</button></div></form></div></div>
+<div class="dlg" id="ddel" hidden><div role="dialog" aria-modal="true" aria-labelledby="ddq"><p id="ddq">¿Quitar esta tarea?</p><div class="foot"><button class="btn" id="dno">Cancelar</button><button class="btn main" id="dsi">Quitar</button></div></div></div>
+<script>
+{
+const S=[{"t":"1. Antes de empezar","sub":"Inicio del turno, antes de cualquier tarea","items":[{"id":"p1","x":"Conozco el PR-OP-30 y firmé el registro de instrucción o reinstrucción.","r":"5.4","f":false},{"id":"p2","x":"Participé en la charla diaria y conozco la labor que planificó el supervisor para hoy.","r":"6.2","f":false},{"id":"p3","x":"Conozco el índice de radiación UV del día.","r":"6.9.1","f":false},{"id":"p4","x":"Uso ropa de terreno con filtro UV: camisa manga larga, pantalón y gorro legionario o casco.","r":"6.9.1","f":false},{"id":"p5","x":"Tengo el EPP completo y en buen estado para las tareas de hoy (ver tabla de EPP en la última página). Sin EPP completo, no parto la tarea.","r":"6.1 a 6.4","f":false},{"id":"p6","x":"Revisé los carros y jaulas: ruedas, desgaste y fierros que sobresalgan. Si hay una falla, aviso al supervisor y no uso el carro.","r":"5.4 / 6.9.3","f":false},{"id":"p7","x":"Completé el check list de la radio Handy y confirmé que funciona.","r":"5.4","f":true},{"id":"p8","x":"Tengo agua para hidratarme y protector solar aplicado.","r":"6.1 / 6.4 / 6.9.1","f":false}]},{"t":"2. Recepción de ropa sucia en ventanilla","sub":"Horario de atención 11:00 a 23:00","items":[{"id":"p9","x":"El usuario entrega su boleta en mano y con la bolsa abierta.","r":"6.5","f":false},{"id":"p10","x":"Reviso la boleta: nombre completo, pabellón, habitación, teléfono, fecha de ida y retorno, y detalle de prendas con letra legible.","r":"6.5","f":false},{"id":"p11","x":"Si son prendas de hotelería, verifico que coincidan con lo anotado en la orden de lavado.","r":"6.5","f":false},{"id":"p12","x":"No recibo: prendas que no sean de trabajo entregadas por el empleador, prendas personales de alto valor ni ropa interior.","r":"6.5","f":false},{"id":"p13","x":"Peso el cargo y anoto el peso en la misma boleta.","r":"6.5","f":false},{"id":"p14","x":"Entrego al usuario la copia timbrada (respaldo para retirar su ropa limpia).","r":"6.5","f":false},{"id":"p15","x":"Dejo el cargo en el área de acopio destinada.","r":"6.5","f":false},{"id":"p16","x":"Bolsa con boleta: el retiro es personal y se entrega una bolsa por persona.","r":"6.5","f":false},{"id":"p17","x":"Talonarios y bolsas para empresas: solo con correo previo a roperiasgo, sin excepción.","r":"6.5","f":false},{"id":"p18","x":"Custodia: solo recibo EPP (cascos, zapatos, respiradores y guantes de seguridad).","r":"6.5","f":false},{"id":"p19","x":"Reclamos: solo con la orden de lavado y hasta 3 días después de la entrega. Si el usuario insiste o hay conflicto, pido apoyo al supervisor.","r":"6.5 / 6.9.4","f":false}]},{"t":"3. Acopio y separación de cargos sucios","sub":null,"items":[{"id":"p20","x":"Uso guantes antigolpes, gorro, lentes y bloqueador.","r":"6.1","f":false},{"id":"p21","x":"Cargo los cargos sucios en los carros y, cuando están llenos, los llevo a la zona de acopio.","r":"6.1","f":false},{"id":"p22","x":"El acopio sucio queda lejos de artefactos eléctricos y enchufes.","r":"6.2","f":false},{"id":"p23","x":"Separo los cargos según turno y fecha de retorno del usuario (esto define la prioridad de envío a planta).","r":"6.6","f":false}]},{"t":"4. Llegada del furgón: preparación","sub":"Antes de que el vehículo se estacione","items":[{"id":"p24","x":"Confeccioné la ERT 2.0, la planificación y el IS de interacción vehículo-persona, y los firmó el responsable del área y los revisó el supervisor.","r":"5.4 / 6.2 / Lúdico paso 1","f":false},{"id":"p25","x":"Si las condiciones no son seguras, detengo la tarea y aviso al supervisor.","r":"6.2","f":false},{"id":"p26","x":"Uso todo el EPP de carga y descarga: guantes antigolpes (puertas), guantes Flex (cargos), lentes de seguridad, chaleco reflectante, gorro cubre nuca, bloqueador y radio Handy.","r":"6.2","f":false},{"id":"p27","x":"Me comunico con el conductor por radio Handy o paleta PARE/SIGA. Yo autorizo el estacionamiento, doy las instrucciones y aviso el fin de la maniobra.","r":"6.2 / 6.9.1","f":false},{"id":"p28","x":"El vehículo queda aculatado en la zona de carga y descarga.","r":"Lúdico paso 1","f":false},{"id":"p29","x":"Confirmo que el vehículo está acuñado y con el motor detenido antes de acercarme a trabajar.","r":"6.2","f":false},{"id":"p30","x":"Cierro el área de estacionamiento con cadenas.","r":"6.2","f":false},{"id":"p31","x":"Delimito la zona con conos, cadenas plásticas y el cartel de advertencia con el número del dueño del área.","r":"6.2","f":false},{"id":"p32","x":"El trayecto hasta la ropería está despejado y segregado con barreras duras.","r":"Lúdico paso 3","f":false}]},{"t":"5. Descarga de ropa limpia y carga de ropa sucia","sub":null,"items":[{"id":"p33","x":"El conductor abre las puertas en presencia del supervisor o líder, y quedan aseguradas.","r":"6.2 / Lúdico paso 2","f":false},{"id":"p34","x":"Subo y bajo del vehículo usando tres puntos de apoyo (el PR-OP-30 indica la escalera del equipo).","r":"6.2","f":true},{"id":"p35","x":"Desde adentro, acerco los cargos a la orilla. Mi compañero los recibe abajo y los pone en el carro.","r":"6.2 / Lúdico paso 3","f":false},{"id":"p36","x":"No levanto más del peso máximo: 25 kg hombres y 20 kg mujeres.","r":"6.2 / 6.3 / Lúdico paso 4","f":true},{"id":"p37","x":"Cargo los carros sin que la altura me tape la vista.","r":"Lúdico paso 5","f":false},{"id":"p38","x":"Traslado los carros por la rampa de acceso a la ropería, empujando y mirando el camino.","r":"6.2 / Lúdico paso 6","f":false},{"id":"p39","x":"Retiro la ropa sucia desde el acopio sucio de ropería para cargarla, con la misma técnica de manejo manual de carga.","r":"6.2 / Lúdico paso 8","f":false},{"id":"p40","x":"Estibo la carga a más de 1 metro de la puerta trasera y con altura máxima de 1,80 m.","r":"Lúdico paso 9","f":false},{"id":"p41","x":"Al terminar, se cierran las puertas en presencia del supervisor o líder y se ponen los sellos.","r":"Lúdico paso 10","f":false}]},{"t":"6. Ropa de hotelería en Facility","sub":"Zona de Facility, campamento Pampa Lina","items":[{"id":"p42","x":"Uso protector solar, gorro y guantes HyFlex, y me hidrato.","r":"6.4","f":false},{"id":"p43","x":"El conductor se estaciona solo con autorización del dueño del área.","r":"6.4","f":false},{"id":"p44","x":"Subo al vehículo con tres puntos de apoyo y acerco la carga al borde para que Facility la distribuya.","r":"6.4","f":true},{"id":"p45","x":"Reviso el contenido frente al personal de Facility.","r":"7","f":false},{"id":"p46","x":"Cuento los bultos a medida que se cargan.","r":"6.4","f":false},{"id":"p47","x":"Ropa sucia: reviso al azar el 10 % de los bultos y abro algunos para verificar que el contenido coincida con lo declarado por Facility.","r":"6.4","f":false},{"id":"p48","x":"Busco diferencias: bolsas con menos o más de 10 juegos de sábanas, juegos incompletos (sin encimera, bajera o funda) y peso de 10 juegos fuera de 8,1 a 10 kg.","r":"6.4","f":true},{"id":"p49","x":"Si hay una diferencia, aviso de inmediato al supervisor de Le Grand Chic y pido que quede registrado el tipo de diferencia.","r":"6.4 / 7","f":false}]},{"t":"7. Almacenamiento de ropa limpia en casilleros","sub":"Inventario","items":[{"id":"p50","x":"Uso guantes HyFlex.","r":"6.3","f":false},{"id":"p51","x":"Dejo los sacos limpios en la zona de tránsito antes de encasillar.","r":"6.3","f":false},{"id":"p52","x":"Los cargos no tapan salidas de escape ni extintores.","r":"6.3","f":false},{"id":"p53","x":"Tengo el último inventario que me entregó el supervisor.","r":"6.3","f":false},{"id":"p54","x":"Verifico que los casilleros estén vacíos y disponibles.","r":"6.3","f":false},{"id":"p55","x":"Encasillo 2 cargos medianos por casillero, o 1 si el cargo es muy grande.","r":"6.3","f":false},{"id":"p56","x":"Uso los casilleros por orden alfabético (A a I) y registro cada ubicación en la planilla de inventario.","r":"6.3","f":false},{"id":"p57","x":"Si hay casilleros con pocos cargos, hago reinventario y reagrupo.","r":"6.3","f":false},{"id":"p58","x":"Cargos con boleta blanca: los dejo en la zona de acopio en tránsito.","r":"6.3","f":false},{"id":"p59","x":"Cargos con error de digitación: los verifico en la planilla de control de cargos antes de encasillar.","r":"6.3","f":false}]},{"t":"8. Entrega de ropa limpia al usuario","sub":null,"items":[{"id":"p60","x":"El usuario presenta su orden de lavado timbrada, física o en foto.","r":"6.7","f":false},{"id":"p61","x":"Entrego solo al dueño del cargo. Para retirar por otra persona se necesita autorización del campamentero de la empresa y del administrador de contrato de Le Grand Chic.","r":"6.7","f":false},{"id":"p62","x":"Si perdió la orden de lavado, le indico que venga de 22:00 a 23:00 con su credencial Spence o cédula de identidad.","r":"6.7","f":false},{"id":"p63","x":"Si me preguntan: la ropa limpia y los EPP se guardan 21 días desde la entrega sucia; después se eliminan.","r":"6.5","f":false}]},{"t":"9. Durante todo el turno","sub":"Conductas seguras","items":[{"id":"p64","x":"Levanto con columna recta, rodillas flexionadas, pies separados (el derecho más adelante), carga pegada al cuerpo, con ambas manos y abdomen contraído.","r":"6.9.2 / 6.9.3","f":false},{"id":"p65","x":"Nunca giro el cuerpo con peso. Muevo la carga de a poco y pido ayuda si la necesito.","r":"6.9.3","f":false},{"id":"p66","x":"Empujo el carro desde el frente, tomándolo por las asas y usando el peso de mi cuerpo. No lo tiro.","r":"6.9.3","f":false},{"id":"p67","x":"Un carro grande lo movemos entre dos, uno en cada extremo y ambos de frente al carro.","r":"6.9.3","f":false},{"id":"p68","x":"Hago pausas según lo acordado con el supervisor y roto entre tareas para no repetir el mismo esfuerzo.","r":"6.9.2","f":false},{"id":"p69","x":"Uso lentes herméticos si hay ráfagas de viento.","r":"6.9.1","f":false},{"id":"p70","x":"Miro el entorno antes de moverme y mantengo despejada la superficie de trabajo.","r":"6.9.1","f":false},{"id":"p71","x":"Trato con respeto a usuarios y compañeros. Ante situaciones complejas pido apoyo al supervisor; el maltrato se reporta por los canales formales de Le Grand Chic o Integrity@bhp.","r":"6.9.4","f":false}]}];
+const EPP=[["Acopio de cargos sucios","Guantes antigolpes, gorro, lentes, bloqueador","6.1"],["Carga y descarga del furgón","Guantes antigolpes (apertura de puertas), guantes Flex (cargos), lentes de seguridad, chaleco reflectante, gorro cubre nuca, bloqueador, radio Handy","6.2"],["Inventario y encasillado","Guantes HyFlex","6.3"],["Ropa de hotelería en Facility","Protector solar, gorro, guantes HyFlex e hidratación","6.4"],["Exposición al sol (todas)","Ropa de terreno con filtro UV: camisa manga larga, pantalón, gorro legionario o casco","6.9.1"],["Ráfagas de viento","Lentes herméticos","6.9.1"]];
+const PEN=["Peso máximo: el 6.2 dice 25 kg, el 6.3 dice 25 kg hombres y 20 kg mujeres, y el lúdico (paso 4) dice 20 kg. El checklist usa el 6.3.","Escalera: el 6.2 y el 6.4 indican subir por la escalera del equipo, pero el furgón actual no usa escalera. Falta definir cómo se sube y baja del furgón.","Peso de 10 juegos de sábanas: el 6.4 dice de 8,1 a 10 kg y la bitácora (versión 06) dice de 8,1 a 9,2 kg.","Check list de radio Handy: el 5.4 lo pide, pero el procedimiento no trae el formato ni qué revisar.","Check list de carros: el 5.4 lo pide sin formato; el checklist usa lo que revisa el 6.9.3.","Cierre de turno: el PR-OP-30 no define tareas de cierre para operarios, por eso no hay sección de cierre."];
+const KEY="chk-operario-v1";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hoy=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let st={day:hoy(),done:{},na:{},open:{}};
+function load(o){if(o&&o.day===hoy())st={day:o.day,done:o.done||{},na:o.na||{},open:o.open||{}}}
+try{load(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
+function save(){st.day=hoy();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const XKEY="chk-operario-extra-v1";
+let X=[];
+try{X=JSON.parse(localStorage.getItem(XKEY)||"[]")||[]}catch(e){X=[]}
+const vivas=()=>X.filter(x=>!x.day||x.day===hoy());
+function saveX(){X=X.filter(x=>!x.day||x.day===hoy());try{localStorage.setItem(XKEY,JSON.stringify(X))}catch(e){}}
+saveX();
+const SECS=()=>{const L=S.map(s=>({t:s.t,sub:s.sub,items:s.items.slice()}));L.push({t:"10. Tareas agregadas",sub:"Agregadas en este teléfono",items:[],extra:true});vivas().forEach(x=>{const i=Math.min(Math.max(x.sec|0,0),S.length);L[i].items.push({id:x.id,x:x.x,own:true,hoy:!!x.day})});return L.filter(s=>!s.extra||s.items.length)};
+$("fecha").textContent="Ropería Pampa Lina · "+new Date().toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
+let L=[];
+function render(){L=SECS();$("lista").innerHTML=L.map((s,i)=>`<details class="sec" id="s${i}" data-i="${i}"><summary><div class="tt"><b>${esc(s.t)}</b>${s.sub?`<span>${esc(s.sub)}</span>`:""}</div><span class="count" id="c${i}"></span></summary>`+s.items.map(it=>`<div class="item${it.f?" flag":""}" id="r-${it.id}"><input type="checkbox" id="${it.id}"><label for="${it.id}"><b>${esc(it.x)}${it.f?'<span class="tag">por confirmar</span>':""}</b><small>${it.own?"Agregada"+(it.hoy?" solo para hoy":""):"PR-OP-30: "+esc(it.r)}</small></label>${it.own?`<button class="del" data-del="${esc(it.id)}">Quitar</button>`:""}</div>`).join("")+`<label class="na-row"><input type="checkbox" id="na${i}"> No la hice hoy</label></details>`).join("");
+document.querySelectorAll("details.sec").forEach(d=>d.addEventListener("toggle",()=>{st.open[d.dataset.i]=d.open;save()}));}
+render();
+$("epp").innerHTML=EPP.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="r">${esc(r[2])}</td></tr>`).join("");
+$("pend").innerHTML=PEN.map(p=>`<li>${esc(p)}</li>`).join("");
+function paint(){
+  let tot=0,ok=0;
+  L.forEach((s,i)=>{
+    const na=!!st.na[i];let d=0;
+    s.items.forEach(it=>{const c=!!st.done[it.id];$(it.id).checked=c;$("r-"+it.id).classList.toggle("done",c);if(c)d++});
+    $("na"+i).checked=na;$("s"+i).classList.toggle("off",na);
+    $("s"+i).open=!!st.open[i];
+    const c=$("c"+i);
+    if(na){c.textContent="No aplica";c.className="count na"}else{c.textContent=d+" de "+s.items.length;c.className="count"+(d===s.items.length?" full":"");tot+=s.items.length;ok+=d}
+  });
+  const pct=tot?Math.round(ok*100/tot):0;
+  $("barra").style.width=pct+"%";
+  $("avance").textContent=tot?`${ok} de ${tot} puntos (${pct} %)`:"Todas las secciones marcadas como no aplica";
+  $("fin").hidden=!(tot&&ok===tot);
+  window.claude?.hot?.snapshot?.(()=>({st,draft:{t:$("ntxt").value,s:$("nsec").value,h:$("nhoy").checked,open:!$("dadd").hidden}}));
+}
+document.addEventListener("change",e=>{
+  const t=e.target;if(t.type!=="checkbox")return;
+  if(t.id.startsWith("na"))st.na[t.id.slice(2)]=t.checked;else st.done[t.id]=t.checked;
+  save();paint();
+});
+$("abrir").onclick=()=>{L.forEach((s,i)=>st.open[i]=true);save();paint()};
+$("cerrar").onclick=()=>{L.forEach((s,i)=>st.open[i]=false);save();paint()};
+$("reset").onclick=()=>{$("dlg").hidden=false;$("no").focus()};
+$("no").onclick=()=>{$("dlg").hidden=true};
+$("si").onclick=()=>{st={day:hoy(),done:{},na:{},open:{0:true}};save();paint();$("dlg").hidden=true};
+$("nsec").innerHTML=S.map((s,i)=>`<option value="${i}">${esc(s.t)}</option>`).join("")+`<option value="${S.length}">10. Tareas agregadas</option>`;
+function abrirAdd(){$("nerr").hidden=true;$("dadd").hidden=false;$("ntxt").focus()}
+function cerrarAdd(){$("dadd").hidden=true;$("ntxt").value="";$("nhoy").checked=false}
+$("add").onclick=()=>{$("nsec").value=String(S.length);abrirAdd()};
+$("ncan").onclick=cerrarAdd;
+$("fadd").addEventListener("submit",e=>{e.preventDefault();const x=$("ntxt").value.trim();if(!x){$("nerr").hidden=false;$("ntxt").focus();return}
+  const sec=$("nsec").value|0,id="x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  X.push({id,sec,x,day:$("nhoy").checked?hoy():null});saveX();
+  const pos=SECS().findIndex(s=>s.items.some(it=>it.id===id));if(pos>=0)st.open[pos]=true;save();
+  cerrarAdd();render();paint();$("r-"+id)?.scrollIntoView({block:"center"})});
+let borrar=null;
+$("lista").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;e.preventDefault();borrar=b.dataset.del;$("ddel").hidden=false;$("dno").focus()});
+$("dno").onclick=()=>{$("ddel").hidden=true;borrar=null};
+$("dsi").onclick=()=>{X=X.filter(x=>x.id!==borrar);delete st.done[borrar];saveX();save();$("ddel").hidden=true;borrar=null;render();paint()};
+const tabs=[["t-chk","v-chk"],["t-epp","v-epp"],["t-pen","v-pen"]];
+tabs.forEach(([b,v])=>$(b).onclick=()=>{tabs.forEach(([b2,v2])=>{$(b2).setAttribute("aria-selected",b2===b);$(v2).hidden=v2!==v});scrollTo(0,0)});
+addEventListener("claude:export",e=>e.detail.setRows("#lista",L.flatMap((s,i)=>s.items.map(it=>({"Sección":s.t,"Punto":it.x,"PR-OP-30":it.own?"Agregada":it.r,"Por confirmar":it.f?"Sí":"","Marcado hoy":st.na[i]?"No aplica":(st.done[it.id]?"Sí":"No")})))));
+if(!Object.keys(st.open).length)st.open[0]=true;
+const h=window.claude?.hot;
+if(h?.ready)h.ready(d=>{load(d?.st||d);paint();const g=d?.draft;if(g?.open){abrirAdd();$("ntxt").value=g.t||"";$("nsec").value=g.s||"9";$("nhoy").checked=!!g.h}});else paint();
+setInterval(()=>{if(st.day!==hoy()){st={day:hoy(),done:{},na:{},open:{0:true}};save();saveX();render();paint()}},60000);
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.endsWith("claudeusercontent.com"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
